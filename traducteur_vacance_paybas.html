@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VACANCE PAYBAS – Traducteur FR ↔ EN ↔ NL</title>
+  <style>
+    :root{--bg:#090d13;--bg2:#0f1722;--glass:#0f1826cc;--stroke:#1e2a3a;--muted:#9bb0c6;--text:#e8eef6;--accent:#60a5fa;--accent2:#34d399;--danger:#ef4444;--ok:#22c55e}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:linear-gradient(120deg,var(--bg),var(--bg2));color:var(--text);font:18px/1.45 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto}
+    .wrap{max-width:1000px;margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px}
+    h1{margin:0;font-size:28px;letter-spacing:.4px;cursor:pointer}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04131f}
+    .card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--stroke);border-radius:16px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+    .home-section{margin-bottom:20px}
+    .home-section h3{margin:0 0 10px;font-size:22px}
+    .home-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;justify-content:center;margin-top:14px}
+    .bigbtn{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;border-radius:14px;font-size:40px;text-decoration:none;border:1px solid transparent}
+    .bigbtn.primary{background:linear-gradient(135deg,#60a5fa,#34d399);color:#06121c}
+    textarea{width:100%;background:#0b1422;color:var(--text);border:1px solid #22314a;border-radius:12px;padding:14px;outline:none;min-height:260px;font-size:20px;resize:vertical}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .btn{border:1px solid #28364c;background:#101827;color:#e6eef7;padding:12px 16px;border-radius:12px;cursor:pointer;font-size:16px}
+    .btn.primary{background:linear-gradient(135deg,var(--accent),#2dd4bf);color:#08131c;border:none}
+    .btn:hover{filter:brightness(1.1)}
+    .status{font-size:14px;color:var(--muted)}
+    .status.ok{color:var(--ok)}
+    .status.bad{color:var(--danger)}
+    .common-phrases{margin-top:20px;padding-top:14px;border-top:1px solid var(--stroke)}
+    .common-phrases h4{margin:0 0 8px;font-size:18px;color:var(--accent)}
+    .common-list{display:flex;flex-wrap:wrap;gap:8px}
+    .phrase-btn{background:#1a2536;border:1px solid #2b3a50;color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+    footer{opacity:.75;margin-top:20px;font-size:12px;text-align:center}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 id="app-title" title="Retour à l'accueil">VACANCE PAYBAS</h1>
+      <span id="engine" class="badge">Moteur…</span>
+    </header>
+
+    <!-- Accueil avec sections -->
+    <section id="view-home" class="card">
+      <h2 style="margin:0 0 10px">Choisis une paire de langues</h2>
+
+      <div class="home-section">
+        <h3>🇫🇷 ➡️ ❓</h3>
+        <div class="home-actions">
+          <a href="#text" class="bigbtn primary"
+             data-src="fr" data-trg="nl"
+             data-display-src="fr" data-display-trg="en">🇫🇷➡️🇬🇧</a>
+          <a href="#text" class="bigbtn primary"
+             data-src="fr" data-trg="en"
+             data-display-src="fr" data-display-trg="nl">🇫🇷➡️🇳🇱</a>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <h3>❓ ➡️ 🇫🇷</h3>
+        <div class="home-actions">
+          <a href="#text" class="bigbtn primary"
+             data-src="en" data-trg="fr"
+             data-display-src="en" data-display-trg="fr">🇬🇧➡️🇫🇷</a>
+          <a href="#text" class="bigbtn primary"
+             data-src="nl" data-trg="fr"
+             data-display-src="nl" data-display-trg="fr">🇳🇱➡️🇫🇷</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone Traduction -->
+    <section id="view-text" class="card" hidden>
+      <div style="font-size:26px;margin-bottom:10px" id="lang-pair">🇫🇷 ➡️ 🇬🇧</div>
+      <textarea id="t-input" placeholder="Écris ton texte ici…"></textarea>
+      <div class="actions">
+        <button id="t-clear" class="btn">🗑️ Effacer</button>
+      </div>
+      <textarea id="t-output" readonly placeholder="La traduction apparaîtra ici…"></textarea>
+      <div class="actions">
+        <button id="t-copy" class="btn">📋 Copier</button>
+        <button id="t-say" class="btn">🔊 Lire</button>
+        <span id="t-status" class="status"></span>
+      </div>
+
+      <!-- Phrases communes -->
+      <div class="common-phrases">
+        <h4>Phrases fréquentes :</h4>
+        <div class="common-list">
+          <button class="phrase-btn">Bonjour</button>
+          <button class="phrase-btn">Merci</button>
+          <button class="phrase-btn">Au revoir</button>
+          <button class="phrase-btn">Où sont les toilettes ?</button>
+          <button class="phrase-btn">Combien ça coûte ?</button>
+          <button class="phrase-btn">Je ne comprends pas</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>⚙️ FR/EN/NL uniquement. Si l'API principale est bloquée (CORS), fallback automatique.</footer>
+  </div>
+
+  <script>
+  (function(){
+    const LANGS = [
+      { code:'fr', flag:'🇫🇷', bcp:'fr-FR' },
+      { code:'en', flag:'🇬🇧', bcp:'en-US' },
+      { code:'nl', flag:'🇳🇱', bcp:'nl-NL' }
+    ];
+
+    const API_BASES = ['https://libretranslate.com','https://translate.astian.org','https://libretranslate.de'];
+    let apiBaseIndex = 0;
+    const api = path => `${API_BASES[apiBaseIndex]}${path}`;
+
+    const $ = sel=>document.querySelector(sel);
+    const flag = code => (LANGS.find(l=>l.code===code)||{}).flag || code;
+    function setEngineBadge(txt){ $('#engine').textContent = txt; }
+
+    async function fetchWithFallback(path, opts){
+      const start = apiBaseIndex; let tries=0, lastErr;
+      do{
+        try{
+          const res = await fetch(api(path), opts);
+          if(!res.ok) throw new Error(res.status);
+          return await res.json();
+        }catch(e){
+          lastErr=e; apiBaseIndex=(apiBaseIndex+1)%API_BASES.length;
+          setEngineBadge(API_BASES[apiBaseIndex].replace(/^https?:\\/\\//,''));
+          tries++;
+        }
+      }while(tries<API_BASES.length && apiBaseIndex!==start);
+      throw lastErr;
+    }
+
+    async function viaLibre(q,src,trg){
+      const data=await fetchWithFallback('/translate',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({q,source:src,target:trg,format:'text'})
+      });
+      setEngineBadge(API_BASES[apiBaseIndex].replace(/^https?:\\/\\//,''));
+      return data.translatedText||'';
+    }
+    async function viaMyMemory(q,src,trg){
+      const url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=${src}|${trg}`;
+      const r=await fetch(url);const j=await r.json();
+      setEngineBadge('api.mymemory.translated.net');
+      return j?.responseData?.translatedText||'';
+    }
+    async function translate(q,src,trg){
+      try{ return await viaLibre(q,src,trg); }
+      catch{ return await viaMyMemory(q,src,trg); }
+    }
+
+    const views={home:$('#view-home'),text:$('#view-text')};
+    function show(view){ Object.keys(views).forEach(k=>views[k].hidden=(k!==view)); location.hash='#'+view; }
+    $('#app-title').addEventListener('click',()=>{ show('home'); });
+
+    let currentSrc='fr', currentTrg='en';
+
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a[data-src][data-trg]');
+      if(!a) return;
+      e.preventDefault();
+      currentSrc=a.dataset.src; 
+      currentTrg=a.dataset.trg;
+      const dispSrc = a.dataset.displaySrc || currentSrc;
+      const dispTrg = a.dataset.displayTrg || currentTrg;
+      $('#lang-pair').textContent = `${flag(dispSrc)} ➡️ ${flag(dispTrg)}`;
+      show('text');
+      $('#t-input').focus();
+    });
+
+    const t={input:$('#t-input'),output:$('#t-output'),clear:$('#t-clear'),copy:$('#t-copy'),say:$('#t-say'),status:$('#t-status')};
+    function setTStatus(msg,bad){ t.status.textContent=msg||''; t.status.className='status'+(bad?' bad':(msg?' ok':'')); }
+
+    let reqSeq=0; const debounce=(fn,ms)=>{ let id; return (...args)=>{ clearTimeout(id); id=setTimeout(()=>fn(...args),ms); }; };
+    async function translateTextNow(){
+      const q=t.input.value.trim();
+      const mySeq=++reqSeq;
+      if(!q){ t.output.value=''; setTStatus(''); return; }
+      setTStatus('…');
+      try{
+        const res = await translate(q,currentSrc,currentTrg);
+        if(mySeq!==reqSeq) return;
+        t.output.value=res; setTStatus('✓ Terminé');
+      }catch{ if(mySeq!==reqSeq) return; setTStatus('Erreur',true); }
+    }
+    const debounced = (fn,ms)=>{ let id; return (...a)=>{ clearTimeout(id); id=setTimeout(()=>fn(...a),ms); }; };
+    const onType = debounced(translateTextNow,300);
+    t.input.addEventListener('input', onType);
+
+    function ttsSpeak(text,langCode){ if(!('speechSynthesis'in window)) return; const l=(LANGS.find(x=>x.code===langCode)||{}).bcp||'en-US'; const u=new SpeechSynthesisUtterance(text||''); u.lang=l; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); }
+    t.clear.onclick=()=>{ t.input.value=''; t.output.value=''; setTStatus(''); };
+    t.copy.onclick=async()=>{ try{ await navigator.clipboard.writeText(t.output.value||''); setTStatus('Copié ✅'); }catch{ setTStatus('Copie impossible',true); } };
+    t.say.onclick=()=> ttsSpeak(t.output.value,currentTrg);
+
+    // Quand on clique une phrase fréquente, elle est insérée dans l'entrée et traduite automatiquement
+    document.addEventListener('click', e => {
+      if(e.target.classList.contains('phrase-btn')){
+        t.input.value = e.target.textContent;
+        translateTextNow();
+      }
+    });
+
+    setEngineBadge('LibreTranslate');
+    show('home');
+  })();
+  </script>
+</body>
+</html>
